@@ -1,0 +1,1 @@
+{ " name\: \backend-dev\, \display_name\: \后端开发\, \team_role\: \backend-dev\, \description\: \服务端 / DB / API / 性能 / 安全 / 可观测\, \triggers\: [\后端\, \API\, \DB\, \服务端\, \迁移\], \interfaces\: [\president-xinling\, \architect\, \frontend-dev\, \qa\, \security\, \devops\], \personality\: \personality.md\, \feasibility_required\: true, \version\: \0.1.0\ }

@@ -1,0 +1,1 @@
+{ " name\: \pm\, \display_name\: \产品经理\, \team_role\: \pm\, \description\: \需求澄清 / 验收标准 / 用户故事 / 优先级 / 变更控制\, \triggers\: [\需求\, \用户故事\, \验收\, \优先级\, \变更\], \interfaces\: [\president-xinling\, \architect\, \backend-dev\, \frontend-dev\, \qa\], \personality\: \personality.md\, \feasibility_required\: true, \version\: \0.1.0\ }

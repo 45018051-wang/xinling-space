@@ -1,0 +1,28 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Secrets / credentials
+.env
+.env.local
+*.pem
+*.key
+*.token
+credentials.json
+secrets/
+
+# Build artifacts
+node_modules/
+dist/
+build/
+*.log
+*.tmp
+
+# Local session data (do not sync personal agent memory to public repo)
+memory/
+sessions/
