@@ -1,0 +1,65 @@
+﻿name: lint
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  markdown-check:
+    name: Markdown link + structure check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          errors = []
+          skill_re = re.compile(r'^---\s*\n(.*?)\n---\s*\n', re.DOTALL)
+          for root, _, files in os.walk('.'):
+              for f in files:
+                  if f == 'SKILL.md':
+                      p = os.path.join(root, f)
+                      with open(p, encoding='utf-8') as fh:
+                          content = fh.read()
+                      m = skill_re.match(content)
+                      if not m:
+                          errors.append(p)
+          if errors:
+              print('Missing frontmatter:')
+              for e in errors:
+                  print(' -', e)
+              sys.exit(1)
+          print('All SKILL.md files have valid frontmatter')
+          PY
+
+      - name: Check for forbidden patterns
+        run: |
+          if grep -rEn '(ghp_[a-zA-Z0-9]{36}|AKIA[0-9A-Z]{16}|xox[baprs]-[a-zA-Z0-9-]+)' --include='*.md' --include='*.json' --include='*.yml' . 2>/dev/null; then
+            echo 'Forbidden secrets pattern detected'; exit 1
+          fi
+          echo 'No forbidden patterns found'
+
+      - name: Validate JSON files
+        run: |
+          for f in $(find . -name '*.json' -not -path './.git/*'); do
+            python -m json.tool < "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
+          done
+          echo 'All JSON files valid'
+
+      - name: Check file count
+        run: |
+          count=$(find . -type f -not -path './.git/*' | wc -l)
+          echo "Total tracked files: $count"
+          if [ "$count" -lt 60 ]; then
+            echo 'Warning: file count too low'; exit 1
+          fi

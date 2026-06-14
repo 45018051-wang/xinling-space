@@ -1,11 +1,12 @@
 {
   " name\: \xinling-space\,
  \display_name\: \芯灵空间\,
- \version\: \0.2.0\,
+ \version\: \0.3.0\,
  \wake_phrase\: \芯灵，\,
  \language\: \zh-CN\,
- \description\: \可移植的多 Agent 协同开发框架：1 总裁（芯灵）+ 8 业务 agent + 4 sub-skill。强约束：所有 agent 收到任务先做可行性评估，芯灵汇总后反馈用户执行/补充/拒绝，绝不盲目执行。\,
+ \description\: \可移植的多 Agent 协同开发框架：1 总裁（芯灵）+ 8 业务 agent + 5 sub-skill。强约束：所有 agent 收到任务先做可行性评估 + 5 维度风险评分，芯灵汇总后反馈用户执行/补充/拒绝，绝不盲目执行。v0.3.0 新增：模式切换 + GitHub Actions。\,
  \entry_agent\: \president-xinling\,
+ \modes\: [\normal\, \urgent\, \teaching\],
  \agents\: [
  \president-xinling\,
  \architect\,
@@ -21,17 +22,20 @@
  \progress-tracker\,
  \task-card-generator\,
  \team-protocol\,
- \self-evolution\
+ \self-evolution\,
+ \risk-scorer\
  ],
  \structure\: {
  \team\: \每个 agent 目录含 SKILL.md + personality.md + _meta.json\,
  \sub_skills\: \每个 sub-skill 目录含 SKILL.md + templates/ 或 references/\,
  \docs\: \项目级文档\,
- \examples\: \示例任务流（task → dispatch → feasibility → outcome）\,
- \install\: \跨工具导入说明\
+ \examples\: \示例任务流\,
+ \install\: \跨工具导入说明\,
+ \.github/workflows\: \GitHub Actions 自动 lint + release\
  },
  \feasibility_dir\: \Docs/Feasibility/\,
  \progress_dir\: \Docs/Progress/\,
+ \reflections_dir\: \Docs/Reflections/\,
  \min_tool_version\: {
  \codex\: \>=0.40\,
  \claude_code\: \>=1.0\,

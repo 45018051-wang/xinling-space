@@ -1,0 +1,50 @@
+﻿name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 0.4.0)'
+        required: true
+
+jobs:
+  verify-and-tag:
+    name: Verify VERSION and create release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read VERSION
+        id: version
+        run: |
+          VERSION=$(cat VERSION | tr -d '[:space:]')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Current VERSION: $VERSION"
+
+      - name: Check tag matches VERSION
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          TAG="${GITHUB_REF#refs/tags/}"
+          TAG="${TAG#v}"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "Tag $TAG does not match VERSION $VERSION"
+            exit 1
+          fi
+          echo "Tag $TAG matches VERSION $VERSION"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: '芯灵空间 v${{ steps.version.outputs.version }}'
+          generate_release_notes: true
+          fail_on_unmatched_files: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

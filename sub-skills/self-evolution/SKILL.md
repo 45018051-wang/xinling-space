@@ -1,57 +1,74 @@
 ---
 name: self-evolution
 description: |
-  芯灵空间自我进化 sub-skill。定义 agent 任务后的反思流程、升级提案机制、版本管理。
-  每个 agent 每次任务后必须执行一次反思。
+  芯灵空间自进化 sub-skill。每个 agent 完成任务后必须生成反思条目，
+  由芯灵批准后合入 personality.md 的 进化记录 章节。
+  v0.3.0 patch：新增 周复盘 机制，每周日晚 20:00 触发。
 metadata:
-  short-description: 芯灵空间 - 自我进化
+  short-description: 芯灵空间 - 自进化 sub-skill (v0.3.0)
   team_role: sub-skill
+  version: 0.3.0
+  weekly_review: enabled
 ---
 
-# 自我进化 (self-evolution)
+# 自进化 (self-evolution) v0.3.0
 
-## 核心原则
+## 三大机制
 
-芯灵空间每个 agent 都是**自进化**的——每次任务后自我反思，把经验沉淀到 personality.md。
+### 1. 任务后反思（必做）
 
-## 反思时机
+每个 agent 完成一次任务后，必须生成反思条目。模板见 eferences/reflection-template.md。
 
-每个 agent 任务结束后（包括部分完成、阻塞、拒绝）必须执行一次反思。
+反思条目写到 Docs/Reflections/<agent>/YYYY-MM-DD_<任务名>.md。
 
-## 反思流程
+由芯灵批准后合入对应 agent 的 personality.md 进化记录章节。
 
-1. agent 写出反思条目（按 references/reflection-template.md 格式）
-2. 提交给芯灵汇总
-3. 芯灵判断是否合入 personality.md
-4. 合入后更新项目 CHANGELOG / VERSION
-5. 通知用户本次进化内容
+### 2. 周复盘（v0.3.0 新增）
 
-## 反思模板
+**触发时间**：每周日 20:00（由芯灵调度）
 
-见 eferences/reflection-template.md
+**复盘范围**：
 
-## 升级流程
+- 本周所有任务的评估 → 执行 → 验收记录
+- 评估失败 / 拒绝执行的任务
+- 用户决策修正
+- agent 反思条目汇总
+- 跨任务共性：反复出现的风险、反复失败的协作模式
 
-见 eferences/upgrade-procedure.md
+**复盘产物**：
 
-## 进化维度
+- 周报：Docs/Reflections/weekly/YYYY-WW.md
+- 升级建议：哪些 agent 的 personality.md 需要调整
+- 升级执行：经用户确认后，芯灵派活 reviewer 实施 personality.md 升级
 
-- **规则修正**：现有规则不适用，需要修改
-- **边界扩展 / 收缩**：原边界太严或太松
-- **新约束**：发现新风险，需要新增规则
-- **新工具 / 模板**：发现常用模式，需要工具化
-- **跨 agent 协调改进**：发现 agent 间协作问题
+模板见 eferences/weekly-review-template.md。
 
-## 版本策略
+### 3. 版本迭代（v0.x.y）
 
-- 项目级 VERSION：v0.x.y（major 不变到 1.0）
-- agent 内部 patch：性格 / 规则微调
-- agent 内部 minor：新约束 / 新工具
-- agent 内部 major：角色重新定义
+每次重大升级触发 minor version 升级（0.x.0）。小修补触发 patch version 升级（0.x.y）。
 
-## 自我进化纪律
+- 升级前必须先写评估报告到 Docs/Feasibility/
+- 升级后必须更新 CHANGELOG.md + VERSION + MANIFEST.json
+- 升级后必须 git commit + push
 
-- 反思必须**真实**，不走过场
-- 进化必须**小步快跑**，每次只改一处
-- 进化必须**可回滚**（写入 personality.md 末尾，可对照前一版本）
-- 用户可以否决任何进化
+流程见 eferences/upgrade-procedure.md。
+
+## 强约束
+
+- **反思不通过的 agent 不得接收新任务**（芯灵暂停派活）
+- **周复盘不通过的团队暂停接收新需求**（等待升级完成）
+- **版本升级前必须先评估**（v0.1.0 patch 纪律）
+- **所有升级产物可回滚**（git history + personality.md 章节结构稳定）
+
+## 与其他 sub-skill 的接口
+
+- progress-tracker：提供本周任务列表
+- task-card-generator：提供任务卡历史
+- team-protocol：提供协作失败案例
+- risk-scorer：提供风险评分分布
+
+## 性格签名
+
+- 反思不是为了自责，是为了下次不犯
+- 升级不是为了追新，是为了修好
+- 周复盘不是为了考核，是为了团队记忆

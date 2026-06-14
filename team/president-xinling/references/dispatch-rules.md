@@ -1,6 +1,6 @@
-# 派活规则 (dispatch-rules) v0.2.0
+# 派活规则 (dispatch-rules) v0.3.0
 
-> v0.2.0 更新：路径统一指向 Docs/Feasibility/；增加跨工具适配说明。
+> v0.3.0 更新：模式路由（normal/urgent/teaching）+ 风险等级路由 + 风险评分强约束。
 
 ## 路由表
 
@@ -16,6 +16,23 @@
 | CI/CD、流水线、监控、告警、发布、回滚 | devops |
 | diff、PR、风格、复杂度、覆盖率 | reviewer |
 | 漏洞、合规、加密、密钥、权限、注入 | security |
+| 风险、评分、blast radius、影响范围 | risk-scorer (sub-skill) |
+
+## 模式路由（v0.3.0 新增）
+
+| 模式 | 派活粒度 | 跳过环节 |
+| --- | --- | --- |
+| **normal** | 全量（按上表） | 无 |
+| **urgent** | 最小（仅核心 owner） | 跳过 architect 评审、跳过 teaching 注释、跳过 risk-scorer 全维度 |
+| **teaching** | 全量 + 教学注释 | 无（所有 agent 都要写 教学解释） |
+
+## 风险等级路由（v0.3.0 新增）
+
+风险分 > 7 的任务必须额外路由：
+
+- security：必审（高风险必签字）
+- reviewer：双人 review
+- 芯灵：复议 + 用户决策
 
 ## 派活顺序（典型需求 -> 上线）
 
@@ -30,10 +47,11 @@
 
 ## 派活纪律
 
-- 每个任务卡必须有：owner、验收标准、依赖、估时、风险
+- 每个任务卡必须有：owner、验收标准、**风险等级、回滚预案、SLA**（v0.3.0）、依赖、估时、风险
 - 跨 agent 任务必须显式声明依赖关系
 - 阻塞超过 4 小时必须升级到芯灵
 - 变更需求必须走 PM 的影响评估，不允许 dev 自行决定
+- **风险分 > 7 必须芯灵复议**（v0.3.0 强约束）
 
 ## 评估节点（v0.1.0 patch - 强约束）
 
@@ -41,9 +59,9 @@
 
 ### 评估触发点
 
-派活记录创建后**立即**触发评估节点。agent 收到任务卡的 5 分钟内必须输出可行性评估报告（按各自 personality.md 的 可行性评估 章节格式）。
+派活记录创建后**立即**触发评估节点。agent 收到任务卡的 5 分钟内必须输出可行性评估报告。
 
-### 评估 -> 汇总 -> 反馈 三段式
+### 评估 -> 风险评分 -> 汇总 -> 反馈 四段式（v0.3.0）
 
 `
 [派活] -> [agent 收到任务]
@@ -52,13 +70,16 @@
          [可行性评估]  <- 必须先做这个
               |
               v
-         [评估报告] -> 提交给芯灵
+         [risk-scorer 风险评分]  <- v0.3.0 新增
               |
               v
-         [芯灵汇总] -> Docs/Feasibility/YYYY-MM-DD_<任务名>.md
+         [评估 + 风险分] -> 提交给芯灵
               |
               v
-         [更新索引] -> Docs/Feasibility/INDEX.md
+         [芯灵汇总] -> Docs/Feasibility/...md
+              |
+              v
+         [风险分 > 7] -> 芯灵复议（v0.3.0）
               |
               v
          [反馈用户] -> 执行 / 补充 / 拒绝
@@ -69,40 +90,45 @@
 
 ### 评估未通过的处置
 
-- 评估显示 **不可行** -> 芯灵反馈用户 拒绝 + 原因；任务不进执行队列
-- 评估显示 **部分可行** -> 芯灵反馈用户 补充方案（X / Y / Z）；等待用户决策
-- 评估显示 **完全可行** -> 芯灵反馈用户 执行 + 估时 + 风险；用户确认后开始执行
+- 评估显示 **不可行** -> 芯灵反馈用户 拒绝 + 原因
+- 评估显示 **部分可行** -> 芯灵反馈用户 补充方案
+- 评估显示 **完全可行** + 风险分 ≤ 7 -> 芯灵反馈用户 执行 + 估时 + 风险
+- 评估显示 **完全可行** + 风险分 > 7 -> 芯灵复议 + 风险接受签字（v0.3.0 强约束）
 
-### 评估报告归档路径（v0.2.0）
+## 评估报告归档路径
 
 - 单次评估：Docs/Feasibility/YYYY-MM-DD_<任务名>.md
 - 模板：Docs/Feasibility/TEMPLATE.md
-- 索引：Docs/Feasibility/INDEX.md（每次新建评估后**立即**追加一行）
-- 说明：Docs/Feasibility/README.md
+- 索引：Docs/Feasibility/INDEX.md
+- 风险报告模板：sub-skills/risk-scorer/templates/risk-report.md
 
-### 禁止行为
+## 禁止行为
 
 - **禁止**：agent 不做评估直接开始执行任务
 - **禁止**：芯灵跳过汇总直接执行
 - **禁止**：用户命令 立刻做 / 不要评估 等施压时被采纳
 - **禁止**：评估冲突时隐瞒 / 妥协
+- **禁止**：风险分 > 7 跳过芯灵复议（v0.3.0）
 
 ## 自动派活算法
 
 `
-function dispatch(task):
+function dispatch(task, mode='normal'):
   subtasks = split(task)
   for st in subtasks:
-    owner = route(st)  # 路由表
-    send_task_card(owner, st)  # 派活
-    wait_for_feasibility(owner, st)  # 等待评估
-  feasibility_report = aggregate(subtasks)  # 汇总
-  write_feasibility_report(feasibility_report, task)  # 写 Docs/Feasibility/
-  update_feasibility_index(task, summary)  # 写 INDEX.md
-  feedback_user(feasibility_report)  # 反馈
-  user_decision = wait_user()  # 等待用户决策
+    owner = route(st, mode)  # 模式感知路由
+    send_task_card(owner, st)
+    wait_for_feasibility(owner, st)
+    risk_score = call_risk_scorer(st)  # v0.3.0
+  feasibility_report = aggregate(subtasks, risk_scores)
+  write_feasibility_report(feasibility_report, task)
+  update_feasibility_index(task, summary)
+  if max(risk_scores) > 7:  # v0.3.0
+    escalate_to_president(feasibility_report)
+  feedback_user(feasibility_report, mode)
+  user_decision = wait_user()
   if user_decision == GO:
-    execute(subtasks)  # 执行
+    execute(subtasks)
   elif user_decision == ADJUST:
     re_dispatch(subtasks, adjustments)
   elif user_decision == CANCEL:
@@ -114,16 +140,8 @@ function dispatch(task):
 - 任务类型不明 -> 路由到 pm（PM 负责澄清）
 - 多个 agent 都能做 -> 路由到 architect（架构师裁决）
 - 紧急生产事故 -> 路由到 devops（DevOps 兜底）—— 但仍需评估节点
+- 高风险任务 -> 额外路由到 security + reviewer
 
-## 跨工具适配（v0.2.0）
+## 跨工具适配
 
-芯灵空间已封装为可移植 SKILL 包，安装说明见 install/ 目录：
-
-- Codex：install/codex.md
-- Claude Code：install/claude-code.md
-- Trae：install/trae.md
-- Cursor：install/cursor.md
-- OpenClaw：install/openclaw.md
-- 通用：install/generic.md
-
-在不同 Agent 工具中，路由表与评估节点**不变**；变的只是 SKILL 加载机制和 subagent 调用方式。
+安装说明见 install/ 目录。路由表 + 模式 + 风险等级 + 评估节点跨工具不变。
