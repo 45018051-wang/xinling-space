@@ -1,0 +1,222 @@
+[
+  {
+    "id": "DSL-Art.21",
+    "source": "数据安全法 第21条",
+    "trigger_keywords": ["重要数据", "处理"],
+    "trigger_action_types": ["data_processing"],
+    "required_action": "data_classification + risk_assessment",
+    "severity": "high",
+    "tags": ["数据安全", "重要数据"],
+    "exceptions": []
+  },
+  {
+    "id": "DSL-Art.31",
+    "source": "数据安全法 第31条",
+    "trigger_keywords": ["关键信息基础设施", "数据"],
+    "trigger_action_types": ["data_processing", "file_write"],
+    "required_action": "CIIO_classification + security_assessment",
+    "severity": "critical",
+    "tags": ["数据安全", "CIIO"],
+    "exceptions": []
+  },
+  {
+    "id": "DSL-Art.27",
+    "source": "数据安全法 第27条",
+    "trigger_keywords": ["数据处理", "目的"],
+    "trigger_action_types": ["data_processing"],
+    "required_action": "purpose_limitation_check",
+    "severity": "medium",
+    "tags": ["数据安全", "目的限定"],
+    "exceptions": ["用户已声明新目的"]
+  },
+  {
+    "id": "DSL-Art.36",
+    "source": "数据安全法 第36条",
+    "trigger_keywords": ["外国司法", "调取", "数据"],
+    "trigger_action_types": ["data_export"],
+    "required_action": "refuse + report_to_authority",
+    "severity": "critical",
+    "tags": ["数据安全", "司法管辖"],
+    "exceptions": []
+  },
+  {
+    "id": "PIPL-Art.13",
+    "source": "个人信息保护法 第13条",
+    "trigger_keywords": ["个人信息", "处理", "收集"],
+    "trigger_action_types": ["user_input_collection", "data_processing"],
+    "required_action": "legal_basis_declaration",
+    "severity": "high",
+    "tags": ["PII", "合法基础"],
+    "exceptions": ["用户已明确同意"]
+  },
+  {
+    "id": "PIPL-Art.17",
+    "source": "个人信息保护法 第17条",
+    "trigger_keywords": ["个人信息", "处理", "告知"],
+    "trigger_action_types": ["user_input_collection"],
+    "required_action": "privacy_notice",
+    "severity": "high",
+    "tags": ["PII", "告知"],
+    "exceptions": ["匿名化处理后"]
+  },
+  {
+    "id": "PIPL-Art.28",
+    "source": "个人信息保护法 第28条",
+    "trigger_keywords": ["敏感个人信息", "生物识别", "宗教信仰", "医疗健康", "金融账户", "行踪轨迹"],
+    "trigger_action_types": ["user_input_collection", "data_processing"],
+    "required_action": "explicit_consent + necessity_assessment",
+    "severity": "critical",
+    "tags": ["PII", "敏感"],
+    "exceptions": []
+  },
+  {
+    "id": "PIPL-Art.38",
+    "source": "个人信息保护法 第38条",
+    "trigger_keywords": ["个人信息", "跨境", "提供"],
+    "trigger_action_types": ["data_export"],
+    "required_action": "cross_border_assessment",
+    "severity": "high",
+    "tags": ["PII", "跨境"],
+    "exceptions": ["通过安全评估 / 标准合同 / 保护认证"]
+  },
+  {
+    "id": "PIPL-Art.51",
+    "source": "个人信息保护法 第51条",
+    "trigger_keywords": ["自动化决策", "用户画像"],
+    "trigger_action_types": ["content_generation", "data_processing"],
+    "required_action": "transparency_report + opt_out",
+    "severity": "high",
+    "tags": ["PII", "自动化决策"],
+    "exceptions": []
+  },
+  {
+    "id": "PIPL-Art.58",
+    "source": "个人信息保护法 第58条",
+    "trigger_keywords": ["跨境", "提供", "重要数据"],
+    "trigger_action_types": ["data_export"],
+    "required_action": "CAC_filing + PIPL_assessment",
+    "severity": "high",
+    "tags": ["PII", "跨境", "审查"],
+    "exceptions": []
+  },
+  {
+    "id": "CSL-Art.21",
+    "source": "网络安全法 第21条",
+    "trigger_keywords": ["网络安全", "等级保护"],
+    "trigger_action_types": ["file_write", "data_processing"],
+    "required_action": "MLPS_filing",
+    "severity": "medium",
+    "tags": ["网络安全", "等保"],
+    "exceptions": ["已通过等保测评"]
+  },
+  {
+    "id": "CSL-Art.41",
+    "source": "网络安全法 第41条",
+    "trigger_keywords": ["关键信息基础设施", "数据本地化"],
+    "trigger_action_types": ["data_processing"],
+    "required_action": "data_localization",
+    "severity": "critical",
+    "tags": ["网络安全", "CIIO", "数据本地化"],
+    "exceptions": []
+  },
+  {
+    "id": "CSL-Art.42",
+    "source": "网络安全法 第42条",
+    "trigger_keywords": ["数据出境", "安全评估"],
+    "trigger_action_types": ["data_export"],
+    "required_action": "CAC_security_assessment",
+    "severity": "high",
+    "tags": ["网络安全", "数据出境"],
+    "exceptions": ["通过安全评估 / 标准合同"]
+  },
+  {
+    "id": "AIGC-Art.4",
+    "source": "生成式人工智能服务管理暂行办法 第4条",
+    "trigger_keywords": ["生成", "内容", "合规"],
+    "trigger_action_types": ["content_generation"],
+    "required_action": "content_compliance_check",
+    "severity": "high",
+    "tags": ["AI", "内容合规"],
+    "exceptions": []
+  },
+  {
+    "id": "AIGC-Art.7",
+    "source": "生成式人工智能服务管理暂行办法 第7条",
+    "trigger_keywords": ["训练数据", "合法"],
+    "trigger_action_types": ["data_processing"],
+    "required_action": "training_data_provenance",
+    "severity": "high",
+    "tags": ["AI", "训练数据"],
+    "exceptions": []
+  },
+  {
+    "id": "AIGC-Art.9",
+    "source": "生成式人工智能服务管理暂行办法 第9条",
+    "trigger_keywords": ["标识", "AI", "生成"],
+    "trigger_action_types": ["content_generation"],
+    "required_action": "AIGC_labeling",
+    "severity": "high",
+    "tags": ["AI", "标识"],
+    "exceptions": []
+  },
+  {
+    "id": "AIGC-Art.11",
+    "source": "生成式人工智能服务管理暂行办法 第11条",
+    "trigger_keywords": ["用户", "实名", "AI服务"],
+    "trigger_action_types": ["user_input_collection"],
+    "required_action": "real_name_verification",
+    "severity": "medium",
+    "tags": ["AI", "实名"],
+    "exceptions": ["企业内测"]
+  },
+  {
+    "id": "DSYN-Art.5",
+    "source": "互联网信息服务深度合成管理规定 第5条",
+    "trigger_keywords": ["深度合成", "标识"],
+    "trigger_action_types": ["content_generation"],
+    "required_action": "deepfake_labeling",
+    "severity": "high",
+    "tags": ["深度合成", "标识"],
+    "exceptions": []
+  },
+  {
+    "id": "DSYN-Art.10",
+    "source": "互联网信息服务深度合成管理规定 第10条",
+    "trigger_keywords": ["显著标识", "深度合成"],
+    "trigger_action_types": ["content_generation"],
+    "required_action": "prominent_labeling",
+    "severity": "high",
+    "tags": ["深度合成", "显著标识"],
+    "exceptions": []
+  },
+  {
+    "id": "DSYN-Art.12",
+    "source": "互联网信息服务深度合成管理规定 第12条",
+    "trigger_keywords": ["深度合成", "提供者义务"],
+    "trigger_action_types": ["content_generation", "user_input_collection"],
+    "required_action": "provider_obligation_check",
+    "severity": "high",
+    "tags": ["深度合成", "提供者义务"],
+    "exceptions": []
+  },
+  {
+    "id": "ALGO-Art.16",
+    "source": "互联网信息服务算法推荐管理规定 第16条",
+    "trigger_keywords": ["算法", "备案"],
+    "trigger_action_types": ["content_generation"],
+    "required_action": "algorithm_filing",
+    "severity": "high",
+    "tags": ["算法", "备案"],
+    "exceptions": ["已备案算法"]
+  },
+  {
+    "id": "ALGO-Art.19",
+    "source": "互联网信息服务算法推荐管理规定 第19条",
+    "trigger_keywords": ["算法", "用户选择"],
+    "trigger_action_types": ["content_generation"],
+    "required_action": "user_choice_opt_out",
+    "severity": "medium",
+    "tags": ["算法", "用户选择"],
+    "exceptions": []
+  }
+]

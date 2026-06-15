@@ -26,3 +26,8 @@ build/
 # Local session data (do not sync personal agent memory to public repo)
 memory/
 sessions/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+

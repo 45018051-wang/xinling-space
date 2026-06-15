@@ -1,5 +1,67 @@
 # 芯灵空间 - 迭代日志
 
+## [0.4.0] - 2026-06-15
+
+### 新增
+
+- **韧性升级 - 4 个新子系统**（team/president-xinling/references/）
+  - `anti-hallucination.md`：反幻觉协议 v0.1，B1-B5 行为约束，6 类违规处理
+  - `memory.md`：记忆库子系统 v0.1，chromadb + 4 层粒度（会话/任务/子任务/30/90 天）
+  - `law.md`：法规库子系统 v0.1，6 部中国法律 + 22 条机读规则 + hard gate
+  - `safety.md`：安全哨兵子系统 v0.1，4 维监控 + 4 级严重度 + 灰度发布
+- **examples/ 子系统实现**（v0.4.0 新增 4 个目录）
+  - `examples/pii-filter/rules.py`：PII 过滤器 6 条规则实现
+  - `examples/safety-gate/hook.py`：安全哨兵 hook 原型（路径/命令/Token 黑名单）
+  - `examples/memory-bank/store.py`：chromadb 适配 + 文件降级
+  - `examples/law-db/rules-v0.1.json`：22 条法规规则集
+  - `examples/memory-bank/test_pii.py`：PII 过滤单测（8 用例）
+  - `examples/memory-bank/test_safety.py`：安全哨兵单测（15 用例）
+- **派活规则 F1-F4 增量**（references/dispatch-rules.md）
+  - F1：反幻觉复核
+  - F2：记忆层读写（任务开始/结束）
+  - F3：法规检查（任务执行前）
+  - F4：哨兵拦截（全程）
+- **任务卡 v0.4 增量字段**：反幻觉 / 法规检查 / 哨兵监控 / 记忆层
+- **韧性审计目录**：`work/audit/{safety,law,memory,hallucination}.log`
+- **故障降级表**：4 个子系统分别有降级策略 + 4 个同时故障降级为"裸跑"模式
+
+### 变更
+
+- **总裁套件 v0.4.0**（team/president-xinling/）
+  - `SKILL.md`：完全重写，保留 v0.3.0 元素（模式、patch、install、manifest），把 4 子系统作为主体结构
+  - `personality.md`：v0.4.0 patch 段（韧性优先 + 4 关卡流程口头禅）
+  - `_meta.json`：新增 `resilience_subsystems` 字段
+  - `references/dispatch-rules.md`：追加 v0.4.0 韧性升级段（F1-F4 + 任务收尾清单 + 升级触发）
+- **VERSION** / **MANIFEST.json** / **README.md** 升级到 v0.4.0
+- **MANIFEST.json**：新增 `resilience_subsystems` 字段 + `resilience_audit_dir`
+
+### 决策
+
+- 韧性升级方式：4 个子系统作为 references/ 子规范，不破坏现有 SKILL 结构
+- 向量库选型：chromadb（默认）/ lancedb / pgvector
+- 法规范围：v0.1 限于中国 6 部主流法律（不扩大）
+- 法规检查粒度：hard gate（命中即拦截）
+- 哨兵拦截粒度：文本 + 工具调用（v0.4.0 范围）
+- 哨兵严重度默认：critical 拒绝 / high 暂停 / medium 告警 / low 仅日志
+- PII 过滤 v0.1：6 条规则（身份证/手机/邮箱/银行卡/IPv4/Token 前缀）
+- 哨兵灰度：3 阶段（low+medium -> +high -> +critical），每阶段 1 周，误杀率 > 5% 自动回滚
+- 反幻觉下沉：所有 9 个 agent，不确定时声明 + 给可能区间
+
+### 已知限制
+
+- 法规库 v0.1 手工录入 22 条；v0.2 接入专业 API（威科先行 / 北大法宝）
+- 哨兵黑名单域名 v0.1 占位；v0.2 接入威胁情报源
+- chromadb 在 Windows 首次 import 慢（onnxruntime 初始化）
+- 韧性检查依赖 LLM agent 自觉执行 + 哨兵兜底；B5 复核是软约束
+- 法规条文机读化准确度依赖手工录入质量
+
+### 测试覆盖
+
+- PII 过滤单测：8/8 通过
+- 安全哨兵单测：15/15 通过
+- chromadb 端到端 smoke：通过
+- 法规规则集：22 条 JSON 合法
+
 ## [0.3.0] - 2026-06-15
 
 ### 新增

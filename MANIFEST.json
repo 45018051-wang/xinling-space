@@ -1,48 +1,55 @@
 {
-  " name\: \xinling-space\,
- \display_name\: \芯灵空间\,
- \version\: \0.3.0\,
- \wake_phrase\: \芯灵，\,
- \language\: \zh-CN\,
- \description\: \可移植的多 Agent 协同开发框架：1 总裁（芯灵）+ 8 业务 agent + 5 sub-skill。强约束：所有 agent 收到任务先做可行性评估 + 5 维度风险评分，芯灵汇总后反馈用户执行/补充/拒绝，绝不盲目执行。v0.3.0 新增：模式切换 + GitHub Actions。\,
- \entry_agent\: \president-xinling\,
- \modes\: [\normal\, \urgent\, \teaching\],
- \agents\: [
- \president-xinling\,
- \architect\,
- \pm\,
- \backend-dev\,
- \frontend-dev\,
- \qa\,
- \devops\,
- \reviewer\,
- \security\
- ],
- \sub_skills\: [
- \progress-tracker\,
- \task-card-generator\,
- \team-protocol\,
- \self-evolution\,
- \risk-scorer\
- ],
- \structure\: {
- \team\: \每个 agent 目录含 SKILL.md + personality.md + _meta.json\,
- \sub_skills\: \每个 sub-skill 目录含 SKILL.md + templates/ 或 references/\,
- \docs\: \项目级文档\,
- \examples\: \示例任务流\,
- \install\: \跨工具导入说明\,
- \.github/workflows\: \GitHub Actions 自动 lint + release\
- },
- \feasibility_dir\: \Docs/Feasibility/\,
- \progress_dir\: \Docs/Progress/\,
- \reflections_dir\: \Docs/Reflections/\,
- \min_tool_version\: {
- \codex\: \>=0.40\,
- \claude_code\: \>=1.0\,
- \trae\: \>=1.0\,
- \cursor\: \>=0.40\,
- \openclaw\: \>=1.0\
- },
- \license\: \private\,
- \visibility\: \private\
+  "name": "xinling-space",
+  "display_name": "芯灵空间",
+  "version": "0.4.0",
+  "wake_phrase": "芯灵，",
+  "language": "zh-CN",
+  "description": "可移植的多 Agent 协同开发框架：1 总裁（芯灵）+ 8 业务 agent + 5 sub-skill + 4 韧性子系统（v0.4.0）。强约束：所有 agent 收到任务先做可行性评估 + 5 维度风险评分 + 4 关卡韧性检查，芯灵汇总后反馈用户执行/补充/拒绝，绝不盲目执行。v0.4.0 新增：反幻觉 / 记忆库 / 法规库 / 安全哨兵。",
+  "entry_agent": "president-xinling",
+  "modes": ["normal", "urgent", "teaching"],
+  "agents": [
+    "president-xinling",
+    "architect",
+    "pm",
+    "backend-dev",
+    "frontend-dev",
+    "qa",
+    "devops",
+    "reviewer",
+    "security"
+  ],
+  "sub_skills": [
+    "progress-tracker",
+    "task-card-generator",
+    "team-protocol",
+    "self-evolution",
+    "risk-scorer"
+  ],
+  "resilience_subsystems": [
+    "anti-hallucination",
+    "memory",
+    "law",
+    "safety"
+  ],
+  "structure": {
+    "team": "每个 agent 目录含 SKILL.md + personality.md + _meta.json + references/",
+    "sub_skills": "每个 sub-skill 目录含 SKILL.md + templates/ 或 references/",
+    "docs": "项目级文档",
+    "examples": "示例任务流 + v0.4.0 子系统实现（memory-bank / law-db / pii-filter / safety-gate）",
+    "install": "跨工具导入说明",
+    ".github/workflows": "GitHub Actions 自动 lint + release"
+  },
+  "feasibility_dir": "Docs/Feasibility/",
+  "progress_dir": "Docs/Progress/",
+  "reflections_dir": "Docs/Reflections/",
+  "resilience_audit_dir": "work/audit/",
+  "min_tool_version": {
+    "codex": ">=0.40",
+    "claude_code": ">=1.0",
+    "trae": ">=1.0",
+    "cursor": ">=0.40",
+    "openclaw": ">=1.0"
+  },
+  "license": "private",
+  "visibility": "private"
 }
