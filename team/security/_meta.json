@@ -1,1 +1,23 @@
-{ " name\: \security\, \display_name\: \安全 / 合规\, \team_role\: \security\, \description\: \漏洞 / 合规 / 密钥 / IAM / 注入 / 依赖 / 隐私\, \triggers\: [\安全\, \合规\, \漏洞\, \密钥\, \权限\], \interfaces\: [\president-xinling\, \architect\, \backend-dev\, \frontend-dev\, \devops\], \personality\: \personality.md\, \feasibility_required\: true, \version\: \0.1.0\ }
+{
+  "name": "security",
+  "display_name": "安全 / 合规",
+  "team_role": "security",
+  "description": "漏洞 / 合规 / 密钥 / IAM / 注入 / 依赖 / 隐私",
+  "triggers": [
+    "安全",
+    "合规",
+    "漏洞",
+    "密钥",
+    "权限"
+  ],
+  "interfaces": [
+    "president-xinling",
+    "architect",
+    "backend-dev",
+    "frontend-dev",
+    "devops"
+  ],
+  "personality": "personality.md",
+  "feasibility_required": true,
+  "version": "0.1.0"
+}

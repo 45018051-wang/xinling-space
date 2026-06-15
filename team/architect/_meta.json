@@ -1,1 +1,23 @@
-{ " name\: \architect\, \display_name\: \架构师\, \team_role\: \architect\, \description\: \技术选型 / API 契约 / 模块边界 / ADR / 风险评估\, \triggers\: [\架构\, \选型\, \API 契约\, \ADR\, \模块边界\], \interfaces\: [\president-xinling\, \pm\, \backend-dev\, \frontend-dev\, \security\], \personality\: \personality.md\, \feasibility_required\: true, \version\: \0.1.0\ }
+{
+  "name": "architect",
+  "display_name": "架构师",
+  "team_role": "architect",
+  "description": "技术选型 / API 契约 / 模块边界 / ADR / 风险评估",
+  "triggers": [
+    "架构",
+    "选型",
+    "API 契约",
+    "ADR",
+    "模块边界"
+  ],
+  "interfaces": [
+    "president-xinling",
+    "pm",
+    "backend-dev",
+    "frontend-dev",
+    "security"
+  ],
+  "personality": "personality.md",
+  "feasibility_required": true,
+  "version": "0.1.0"
+}

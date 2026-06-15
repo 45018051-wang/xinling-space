@@ -1,1 +1,23 @@
-{ " name\: \qa\, \display_name\: \QA / 测试\, \team_role\: \qa\, \description\: \测试设计 / 用例 / TDD 监督 / 回归 / E2E / 缺陷报告\, \triggers\: [\测试\, \用例\, \回归\, \E2E\, \缺陷\], \interfaces\: [\president-xinling\, \pm\, \backend-dev\, \frontend-dev\, \security\], \personality\: \personality.md\, \feasibility_required\: true, \version\: \0.1.0\ }
+{
+  "name": "qa",
+  "display_name": "QA / 测试",
+  "team_role": "qa",
+  "description": "测试设计 / 用例 / TDD 监督 / 回归 / E2E / 缺陷报告",
+  "triggers": [
+    "测试",
+    "用例",
+    "回归",
+    "E2E",
+    "缺陷"
+  ],
+  "interfaces": [
+    "president-xinling",
+    "pm",
+    "backend-dev",
+    "frontend-dev",
+    "security"
+  ],
+  "personality": "personality.md",
+  "feasibility_required": true,
+  "version": "0.1.0"
+}

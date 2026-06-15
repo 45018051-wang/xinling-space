@@ -1,1 +1,23 @@
-{ " name\: \reviewer\, \display_name\: \代码审查\, \team_role\: \reviewer\, \description\: \diff 审查 / 风格 / 复杂度 / 覆盖 / 安全\, \triggers\: [\审查\, \review\, \PR\, \diff\, \复杂度\], \interfaces\: [\president-xinling\, \backend-dev\, \frontend-dev\, \qa\, \security\], \personality\: \personality.md\, \feasibility_required\: true, \version\: \0.1.0\ }
+{
+  "name": "reviewer",
+  "display_name": "代码审查",
+  "team_role": "reviewer",
+  "description": "diff 审查 / 风格 / 复杂度 / 覆盖 / 安全",
+  "triggers": [
+    "审查",
+    "review",
+    "PR",
+    "diff",
+    "复杂度"
+  ],
+  "interfaces": [
+    "president-xinling",
+    "backend-dev",
+    "frontend-dev",
+    "qa",
+    "security"
+  ],
+  "personality": "personality.md",
+  "feasibility_required": true,
+  "version": "0.1.0"
+}
